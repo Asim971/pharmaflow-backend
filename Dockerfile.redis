@@ -1,0 +1,25 @@
+# Redis for PharmaFlow Pharmaceutical CRM
+# DGDA Compliance and Bangladesh market optimization
+FROM redis:7-alpine
+
+# Set pharmaceutical metadata
+LABEL maintainer="PharmaFlow Development Team"
+LABEL description="Redis cache for pharmaceutical CRM with DGDA compliance"
+LABEL version="7.0"
+LABEL pharmaceutical.compliance="DGDA-Bangladesh"
+
+# Create pharmaceutical configuration
+RUN mkdir -p /usr/local/etc/redis
+
+# Copy pharmaceutical Redis configuration
+COPY redis.conf /usr/local/etc/redis/redis.conf
+
+# Set pharmaceutical environment
+ENV TZ=Asia/Dhaka
+ENV REDIS_PHARMACEUTICAL_MODE=enabled
+
+# Expose Redis port
+EXPOSE 6379
+
+# Start Redis with pharmaceutical configuration
+CMD ["redis-server", "/usr/local/etc/redis/redis.conf"]

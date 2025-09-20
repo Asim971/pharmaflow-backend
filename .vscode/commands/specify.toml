@@ -1,0 +1,42 @@
+description = "Create or update pharmaceutical feature specification with DGDA compliance requirements from a natural language feature description."
+
+prompt = """
+---
+description: Create or update pharmaceutical feature specification with DGDA compliance requirements from a natural language feature description.
+---
+
+Given the pharmaceutical feature description provided as an argument, do this:
+
+1. Run the script `.specify/scripts/bash/create-new-feature.sh --json "{{args}}"` from repo root and parse its JSON output for BRANCH_NAME and SPEC_FILE. All file paths must be absolute.
+
+2. Load `.specify/templates/spec-template.md` to understand required pharmaceutical specification sections including DGDA compliance requirements.
+
+3. **Pharmaceutical Context Analysis**:
+   - Analyze the feature for pharmaceutical industry requirements
+   - Identify DGDA compliance needs (audit trails, regulatory submission, drug registration)
+   - Determine customer hierarchy complexity (distributors → retailers → providers)
+   - Assess territory management requirements for Bangladesh pharmaceutical market
+   - Identify ERP integration requirements for pharmaceutical companies
+
+4. **Coordinate with Pharmaceutical AgentOS Agents**:
+   - Run `.specify/scripts/bash/pharmaceutical-agent-bridge.sh validate-spec` to validate pharmaceutical requirements
+   - Ensure alignment with pharmaceutical AgentOS agents: requirements-analysis-agent.md, architecture-design-agent.md
+   - Include pharmaceutical context from `.agent-os/project-config.md` for Bangladesh market specifics
+
+5. Write the pharmaceutical specification to SPEC_FILE using the template structure:
+   - Replace placeholders with concrete pharmaceutical details derived from the feature description
+   - Include mandatory DGDA compliance requirements (DCR-001 through DCR-005)
+   - Add pharmaceutical customer hierarchy considerations
+   - Include territory management and ERP integration requirements
+   - Preserve pharmaceutical specification section order and headings
+
+6. **Pharmaceutical Validation**:
+   - Verify DGDA compliance requirements are properly specified
+   - Confirm customer hierarchy complexity is addressed
+   - Ensure audit trail requirements are included
+   - Validate pharmaceutical industry context completeness
+
+7. Report completion with branch name, spec file path, pharmaceutical compliance status, and readiness for pharmaceutical implementation planning phase.
+
+Note: The script creates and checks out the new branch and initializes the pharmaceutical spec file before writing. All pharmaceutical features must include DGDA compliance awareness from specification phase.
+"""

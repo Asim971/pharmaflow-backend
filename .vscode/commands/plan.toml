@@ -1,0 +1,59 @@
+description = "Execute pharmaceutical implementation planning workflow with DGDA compliance gates using the plan template to generate design artifacts."
+
+prompt = """
+---
+description: Execute pharmaceutical implementation planning workflow with DGDA compliance gates using the plan template to generate design artifacts.
+---
+
+Given the pharmaceutical implementation details provided as an argument, do this:
+
+1. Run `.specify/scripts/bash/setup-plan.sh --json` from the repo root and parse JSON for FEATURE_SPEC, IMPL_PLAN, SPECS_DIR, BRANCH. All future file paths must be absolute.
+
+2. **Pharmaceutical Context Setup**:
+   - Read and analyze the pharmaceutical feature specification to understand:
+     * Pharmaceutical feature requirements and user stories
+     * DGDA compliance requirements and regulatory constraints
+     * Customer hierarchy complexity and multi-tier relationships
+     * Territory management and ERP integration requirements
+     * Functional and non-functional pharmaceutical requirements
+     * Success criteria and pharmaceutical acceptance criteria
+     * Technical constraints specific to pharmaceutical industry
+
+3. **Pharmaceutical Constitution & AgentOS Integration**:
+   - Read the pharmaceutical constitution at `.specify/memory/constitution.md` to understand pharmaceutical development principles
+   - Coordinate with pharmaceutical AgentOS agents using `.specify/scripts/bash/pharmaceutical-agent-bridge.sh design-architecture`
+   - Include pharmaceutical context from `.agent-os/project-config.md` and pharmaceutical agents for design guidance
+
+4. **Execute Pharmaceutical Implementation Plan Template**:
+   - Load `.specify/templates/plan-template.md` (already copied to IMPL_PLAN path) with pharmaceutical context
+   - Set Input path to FEATURE_SPEC (pharmaceutical specification)
+   - Run the Pharmaceutical Execution Flow (main) function steps 1-10:
+     * Include DGDA compliance validation at each gate
+     * Apply pharmaceutical customer hierarchy design principles
+     * Ensure audit trail requirements in all design artifacts
+     * Consider Bangladesh pharmaceutical market constraints
+   - The template is self-contained and executable with pharmaceutical awareness
+   - Follow error handling and pharmaceutical compliance gate checks as specified
+   - Let the template guide pharmaceutical artifact generation in $SPECS_DIR:
+     * Phase 0 generates pharmaceutical research.md with DGDA compliance analysis
+     * Phase 1 generates pharmaceutical data-model.md, contracts/, quickstart.md with regulatory context
+     * Phase 2 generates pharmaceutical tasks.md with compliance dependencies
+   - Incorporate user-provided pharmaceutical details from arguments into Technical Context: {{args}}
+   - Update Progress Tracking as you complete each pharmaceutical phase
+
+5. **Pharmaceutical Compliance Validation**:
+   - Run `.specify/scripts/bash/pharmaceutical-agent-bridge.sh dgda-compliance` to validate regulatory compliance
+   - Verify execution completed with pharmaceutical requirements met:
+     * Check Progress Tracking shows all pharmaceutical phases complete
+     * Ensure all required pharmaceutical artifacts were generated with DGDA compliance
+     * Confirm no ERROR states in pharmaceutical execution
+     * Validate customer hierarchy complexity properly addressed
+
+6. **Coordinate with Pharmaceutical Task Manager**:
+   - Run `.specify/scripts/bash/pharmaceutical-agent-bridge.sh plan-tasks` to align with pharmaceutical task planning
+   - Ensure pharmaceutical task dependencies and compliance gates are properly planned
+
+7. Report results with branch name, file paths, generated pharmaceutical artifacts, DGDA compliance status, and readiness for pharmaceutical implementation.
+
+Use absolute paths with the repository root for all file operations to avoid path issues. All pharmaceutical planning must include DGDA compliance gates and regulatory requirements.
+"""

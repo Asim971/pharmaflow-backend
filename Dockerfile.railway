@@ -1,0 +1,97 @@
+# Multi-stage Pharmaceutical CRM Dockerfile for Railway Deployment
+# Optimized for DGDA compliance, audit trail integrity, and pharmaceutical operations
+
+# ==========================================
+# Stage 1: Build Stage
+# ==========================================
+FROM node:18-alpine AS builder
+
+# Set pharmaceutical metadata
+LABEL maintainer="PharmaFlow Development Team"
+LABEL description="Railway-optimized pharmaceutical CRM with DGDA compliance"
+LABEL version="1.0.0"
+LABEL pharmaceutical.compliance="DGDA-Bangladesh"
+
+# Create pharmaceutical app directory
+WORKDIR /app
+
+# Install build dependencies for pharmaceutical operations
+RUN apk add --no-cache \
+    python3 \
+    make \
+    g++ \
+    cairo-dev \
+    jpeg-dev \
+    pango-dev \
+    musl-dev \
+    giflib-dev \
+    pixman-dev \
+    pangomm-dev \
+    libjpeg-turbo-dev \
+    freetype-dev
+
+# Copy pharmaceutical package configuration
+COPY package*.json ./
+
+# Install pharmaceutical dependencies with audit
+RUN npm ci --only=production --audit-level=moderate
+
+# Copy pharmaceutical source code
+COPY . .
+
+# Build pharmaceutical application with DGDA compliance
+RUN npm run build
+
+# ==========================================
+# Stage 2: Production Stage
+# ==========================================
+FROM node:18-alpine AS production
+
+# Set pharmaceutical runtime environment
+ENV NODE_ENV=production
+ENV PHARMA_MODE=production
+ENV DGDA_COMPLIANCE=enabled
+ENV AUDIT_TRAILS=enabled
+ENV PORT=3000
+ENV TZ=Asia/Dhaka
+
+# Create pharmaceutical user for security
+RUN addgroup -g 1001 -S pharma && \
+    adduser -S pharmaflow -u 1001 -G pharma
+
+# Install runtime dependencies
+RUN apk add --no-cache \
+    curl \
+    ca-certificates \
+    postgresql-client \
+    tzdata
+
+# Create app directory
+WORKDIR /app
+
+# Copy package files and install production dependencies
+COPY package*.json ./
+RUN npm ci --only=production && npm cache clean --force
+
+# Copy built application from builder stage
+COPY --from=builder /app/dist ./dist
+
+# Copy source files for file paths (some modules may reference source)
+COPY --from=builder /app/src ./src
+
+# Create necessary directories for pharmaceutical operations
+RUN mkdir -p /app/logs /app/audit-trails /app/dgda-cache && \
+    chown -R pharmaflow:pharma /app
+
+# Switch to pharmaceutical user
+USER pharmaflow
+
+# Expose port for pharmaceutical API
+EXPOSE 3000
+
+# Health check for pharmaceutical compliance monitoring
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD node dist/src/health-check.js || exit 1
+
+# Start pharmaceutical CRM with DGDA compliance
+CMD ["node", "dist/src/index.js"]

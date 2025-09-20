@@ -1,0 +1,83 @@
+description = "Generate actionable, dependency-ordered pharmaceutical tasks.md with DGDA compliance gates for the feature based on available design artifacts."
+
+prompt = """
+---
+description: Generate actionable, dependency-ordered pharmaceutical tasks.md with DGDA compliance gates for the feature based on available design artifacts.
+---
+
+Given the pharmaceutical context provided as an argument, do this:
+
+1. Run `.specify/scripts/bash/check-task-prerequisites.sh --json` from repo root and parse FEATURE_DIR and AVAILABLE_DOCS list. All paths must be absolute.
+
+2. **Pharmaceutical AgentOS Coordination**:
+   - Run `.specify/scripts/bash/pharmaceutical-agent-bridge.sh plan-tasks` to coordinate with pharmaceutical task manager agent
+   - Include pharmaceutical context from `.agent-os/project-config.md` for Bangladesh market requirements
+   - Align with pharmaceutical AgentOS agents for task planning guidance
+
+3. **Load and Analyze Available Pharmaceutical Design Documents**:
+   - Always read pharmaceutical plan.md for tech stack, libraries, and DGDA compliance requirements
+   - IF EXISTS: Read pharmaceutical data-model.md for entities with customer hierarchy and audit trail support
+   - IF EXISTS: Read pharmaceutical contracts/ for API endpoints with DGDA integration requirements
+   - IF EXISTS: Read pharmaceutical research.md for technical decisions with regulatory compliance considerations
+   - IF EXISTS: Read pharmaceutical quickstart.md for test scenarios including DGDA compliance testing
+
+   Note: Not all pharmaceutical projects have all documents. For example:
+   - Pharmaceutical CLI tools might not have contracts/ but need DGDA reporting capabilities
+   - Simple pharmaceutical libraries might not need data-model.md but require audit logging
+   - Generate pharmaceutical tasks based on what's available with compliance requirements
+
+4. **Generate Pharmaceutical Tasks Following Template**:
+   - Use `.specify/templates/tasks-template.md` as the base with pharmaceutical adaptations
+   - Replace example tasks with actual pharmaceutical tasks based on:
+     * **Pharmaceutical Setup tasks**: Project init, dependencies, DGDA compliance libraries, pharmaceutical linting
+     * **DGDA Compliance Test tasks [P]**: One per contract with regulatory validation, one per integration scenario with audit trail
+     * **Pharmaceutical Core tasks**: One per entity with customer hierarchy support, service with DGDA integration, CLI command with regulatory reporting, endpoint with compliance validation
+     * **Pharmaceutical Integration tasks**: DB connections with audit trails, middleware with DGDA logging, ERP integration logging
+     * **Pharmaceutical Polish tasks [P]**: Unit tests with regulatory scenarios, performance with Bangladesh data volumes, pharmaceutical documentation
+
+5. **Pharmaceutical Task Generation Rules**:
+   - Each pharmaceutical contract file → contract test task with DGDA compliance validation marked [P]
+   - Each pharmaceutical entity in data-model → model creation task with customer hierarchy support marked [P]
+   - Each pharmaceutical endpoint → implementation task with audit trail logging (not parallel if shared files)
+   - Each pharmaceutical user story → integration test with DGDA compliance scenarios marked [P]
+   - Different pharmaceutical files = can be parallel [P]
+   - Same pharmaceutical file = sequential (no [P]) with compliance gates
+   - All pharmaceutical tasks must include DGDA compliance considerations
+
+6. **Order Pharmaceutical Tasks by Dependencies with Compliance Gates**:
+   - Pharmaceutical setup before everything (including DGDA compliance libraries)
+   - DGDA compliance validation tests before implementation (regulatory TDD)
+   - Pharmaceutical models with customer hierarchy before services
+   - Pharmaceutical services with audit trails before endpoints
+   - Pharmaceutical core with compliance before integration
+   - Everything before pharmaceutical polish with regulatory documentation
+
+7. **Include Pharmaceutical Parallel Execution Examples**:
+   - Group [P] pharmaceutical tasks that can run together without compliance conflicts
+   - Show actual Pharmaceutical Task agent commands with DGDA compliance context
+   - Include pharmaceutical compliance validation checkpoints
+   - Add pharmaceutical-specific task coordination examples
+
+8. **Pharmaceutical Task Validation**:
+   - Verify all pharmaceutical tasks include DGDA compliance requirements
+   - Ensure customer hierarchy complexity is addressed in relevant tasks
+   - Confirm audit trail requirements are included in all data operations
+   - Validate pharmaceutical territory management considerations
+
+9. **Generate Pharmaceutical Tasks Output**:
+   - Write pharmaceutical tasks.md with DGDA compliance gates
+   - Include pharmaceutical task dependencies and regulatory constraints
+   - Add pharmaceutical industry-specific task execution guidance
+   - Ensure pharmaceutical compliance tracking throughout task execution
+
+7. Create FEATURE_DIR/tasks.md with:
+   - Correct feature name from implementation plan
+   - Numbered tasks (T001, T002, etc.)
+   - Clear file paths for each task
+   - Dependency notes
+   - Parallel execution guidance
+
+Context for task generation: {{args}}
+
+The tasks.md should be immediately executable - each task must be specific enough that an LLM can complete it without additional context.
+"""
